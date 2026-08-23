@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Settings — FARXZZ AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="settings">
+
+<div class="settings-shell">
+  <nav class="settings-nav">
+    <a class="back-link" href="app.html">&larr; Kembali ke Chat</a>
+    <button type="button" class="settings-nav-btn active" data-section="account">👤 Account</button>
+    <button type="button" class="settings-nav-btn" data-section="appearance">🎨 Appearance</button>
+    <button type="button" class="settings-nav-btn" data-section="ai">✦ AI</button>
+    <button type="button" class="settings-nav-btn" data-section="chat">💬 Chat</button>
+  </nav>
+
+  <div class="settings-content">
+
+    <section class="settings-section active" id="section-account">
+      <h2>Account</h2>
+      <p class="section-desc">Kelola informasi profil dan keamanan akunmu.</p>
+
+      <div class="settings-card">
+        <h3>Profil</h3>
+        <form id="profile-form">
+          <div class="field">
+            <label for="settings-username">Username</label>
+            <input type="text" id="settings-username">
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="settings-email">Email</label>
+            <input type="email" id="settings-email">
+            <div class="error-text"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+
+      <div class="settings-card">
+        <h3>Change Password</h3>
+        <form id="password-form">
+          <div class="field">
+            <label for="current-password">Current password</label>
+            <input type="password" id="current-password" autocomplete="current-password">
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <input type="password" id="new-password" autocomplete="new-password">
+            <div class="hint">Minimal 8 karakter, kombinasi huruf dan angka.</div>
+            <div class="error-text"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Update password</button>
+        </form>
+      </div>
+
+      <div class="settings-card danger-zone">
+        <h3>Delete Account</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">Menghapus akun akan menghapus seluruh percakapan dan data milikmu secara permanen. Tindakan ini tidak dapat dibatalkan.</p>
+        <button type="button" class="btn btn-danger" id="delete-account-btn">Delete my account</button>
+      </div>
+    </section>
+
+    <section class="settings-section" id="section-appearance">
+      <h2>Appearance</h2>
+      <p class="section-desc">Sesuaikan tampilan FARXZZ AI.</p>
+      <div class="settings-card">
+        <h3>Theme</h3>
+        <div class="theme-options" id="theme-options">
+          <button type="button" class="theme-option" data-theme="light">☀️<br>Light</button>
+          <button type="button" class="theme-option" data-theme="dark">🌙<br>Dark</button>
+          <button type="button" class="theme-option" data-theme="system">🖥️<br>System</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section" id="section-ai">
+      <h2>AI</h2>
+      <p class="section-desc">Atur perilaku default model AI untuk percakapan barumu.</p>
+      <div class="settings-card">
+        <div class="field">
+          <label for="ai-model">Model</label>
+          <input type="text" id="ai-model" placeholder="Kosongkan untuk memakai default server (AI_MODEL)">
+          <div class="hint">Nama model Ollama, misalnya <code>deepseek-r1</code> atau <code>llama3.1</code>.</div>
+        </div>
+        <div class="field slider-row">
+          <label for="ai-temperature">Temperature <span class="slider-value" id="temperature-value">0.7</span></label>
+          <input type="range" id="ai-temperature" min="0" max="2" step="0.1" value="0.7">
+          <div class="hint">Lebih rendah = lebih fokus &amp; konsisten. Lebih tinggi = lebih kreatif &amp; acak.</div>
+        </div>
+        <div class="field slider-row">
+          <label for="ai-max-tokens">Max tokens <span class="slider-value" id="max-tokens-value">2048</span></label>
+          <input type="range" id="ai-max-tokens" min="256" max="8192" step="256" value="2048">
+          <div class="hint">Panjang maksimum respons AI per pesan.</div>
+        </div>
+        <button type="button" class="btn btn-primary" id="save-ai-settings-btn">Save AI settings</button>
+      </div>
+    </section>
+
+    <section class="settings-section" id="section-chat">
+      <h2>Chat</h2>
+      <p class="section-desc">Preferensi pengalaman chat sehari-hari.</p>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div>
+            <div class="row-label">Enter to send</div>
+            <div class="row-desc">Tekan Enter untuk mengirim pesan (Shift+Enter untuk baris baru).</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-enter-to-send"><span class="track"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="row-label">Auto-scroll</div>
+            <div class="row-desc">Otomatis scroll ke bawah saat respons AI muncul.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-auto-scroll"><span class="track"></span></label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="row-label">Save history</div>
+            <div class="row-desc">Simpan riwayat percakapan secara otomatis.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggle-save-history"><span class="track"></span></label>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    // --- Section nav ---
+    const navBtns = document.querySelectorAll(".settings-nav-btn");
+    function showSection(name) {
+      document.querySelectorAll(".settings-section").forEach((s) => s.classList.remove("active"));
+      document.getElementById(`section-${name}`)?.classList.add("active");
+      navBtns.forEach((b) => b.classList.toggle("active", b.dataset.section === name));
+    }
+    navBtns.forEach((btn) => btn.addEventListener("click", () => showSection(btn.dataset.section)));
+    if (window.location.hash === "#appearance") showSection("appearance");
+
+    const user = await SettingsState.refresh();
+    populateForm(user);
+
+    function populateForm(u) {
+      document.getElementById("settings-username").value = u.username || "";
+      document.getElementById("settings-email").value = u.email || "";
+      document.getElementById("ai-model").value = u.ai_model || "";
+      document.getElementById("ai-temperature").value = u.ai_temperature || "0.7";
+      document.getElementById("temperature-value").textContent = u.ai_temperature || "0.7";
+      document.getElementById("ai-max-tokens").value = u.ai_max_tokens || 2048;
+      document.getElementById("max-tokens-value").textContent = u.ai_max_tokens || 2048;
+      document.getElementById("toggle-enter-to-send").checked = u.enter_to_send !== "false";
+      document.getElementById("toggle-auto-scroll").checked = u.auto_scroll !== "false";
+      document.getElementById("toggle-save-history").checked = u.save_history !== "false";
+
+      document.querySelectorAll(".theme-option").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.theme === (u.theme || "dark"));
+      });
+    }
+
+    // --- Profile form ---
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("settings-username").value.trim();
+      const email = document.getElementById("settings-email").value.trim();
+      try {
+        const updated = await FARXZZ.request("/api/account/profile", {
+          method: "PATCH",
+          body: { username, email },
+        });
+        SettingsState.set(updated);
+        Toast.show("Profil berhasil disimpan.", "success");
+      } catch (err) {
+        Toast.show(err.message || "Gagal menyimpan profil.", "error");
+      }
+    });
+
+    // --- Password form ---
+    document.getElementById("password-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const current_password = document.getElementById("current-password").value;
+      const new_password = document.getElementById("new-password").value;
+      try {
+        await FARXZZ.request("/api/account/change-password", {
+          method: "POST",
+          body: { current_password, new_password },
+        });
+        Toast.show("Password berhasil diubah.", "success");
+        e.target.reset();
+      } catch (err) {
+        Toast.show(err.message || "Gagal mengubah password.", "error");
+      }
+    });
+
+    // --- Delete account ---
+    document.getElementById("delete-account-btn").addEventListener("click", () => {
+      const password = prompt("Masukkan password untuk mengonfirmasi penghapusan akun:");
+      if (!password) return;
+      Modal.confirm({
+        title: "Hapus akun secara permanen?",
+        message: "Semua percakapan dan data akunmu akan dihapus dan tidak dapat dikembalikan.",
+        confirmLabel: "Delete account",
+        danger: true,
+        onConfirm: async () => {
+          try {
+            await FARXZZ.request("/api/account", { method: "DELETE", body: { password } });
+            FARXZZ.clearSession();
+            window.location.href = "index.html";
+          } catch (err) {
+            Toast.show(err.message || "Gagal menghapus akun.", "error");
+          }
+        },
+      });
+    });
+
+    // --- Appearance ---
+    document.querySelectorAll(".theme-option").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        document.querySelectorAll(".theme-option").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        ThemeManager.apply(btn.dataset.theme);
+        try {
+          const updated = await FARXZZ.request("/api/settings", { method: "PATCH", body: { theme: btn.dataset.theme } });
+          SettingsState.set(updated);
+        } catch (err) {
+          Toast.show(err.message || "Gagal menyimpan tema.", "error");
+        }
+      });
+    });
+
+    // --- AI settings ---
+    const tempInput = document.getElementById("ai-temperature");
+    const tempValue = document.getElementById("temperature-value");
+    tempInput.addEventListener("input", () => (tempValue.textContent = tempInput.value));
+
+    const maxTokensInput = document.getElementById("ai-max-tokens");
+    const maxTokensValue = document.getElementById("max-tokens-value");
+    maxTokensInput.addEventListener("input", () => (maxTokensValue.textContent = maxTokensInput.value));
+
+    document.getElementById("save-ai-settings-btn").addEventListener("click", async () => {
+      try {
+        const updated = await FARXZZ.request("/api/settings", {
+          method: "PATCH",
+          body: {
+            ai_model: document.getElementById("ai-model").value.trim() || null,
+            ai_temperature: parseFloat(tempInput.value),
+            ai_max_tokens: parseInt(maxTokensInput.value, 10),
+          },
+        });
+        SettingsState.set(updated);
+        Toast.show("Pengaturan AI disimpan.", "success");
+      } catch (err) {
+        Toast.show(err.message || "Gagal menyimpan pengaturan AI.", "error");
+      }
+    });
+
+    // --- Chat preference toggles ---
+    function wireToggle(id, key) {
+      document.getElementById(id).addEventListener("change", async (e) => {
+        try {
+          const updated = await FARXZZ.request("/api/settings", {
+            method: "PATCH",
+            body: { [key]: e.target.checked },
+          });
+          SettingsState.set(updated);
+        } catch (err) {
+          Toast.show(err.message || "Gagal menyimpan preferensi.", "error");
+          e.target.checked = !e.target.checked;
+        }
+      });
+    }
+    wireToggle("toggle-enter-to-send", "enter_to_send");
+    wireToggle("toggle-auto-scroll", "auto_scroll");
+    wireToggle("toggle-save-history", "save_history");
+  });
+</script>
+</body>
+</html>

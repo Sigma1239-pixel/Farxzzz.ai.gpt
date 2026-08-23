@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Create Account — FARXZZ AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+
+<a class="auth-back" href="index.html">&larr; Kembali</a>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand"><span class="pulse idle"><span></span><span></span><span></span><span></span></span>FARXZZ AI</div>
+    <h1>Buat akun baru</h1>
+    <p class="subtitle">Mulai percakapan pertamamu dengan FARXZZ AI.</p>
+
+    <div class="form-error-banner"></div>
+
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" placeholder="username_kamu">
+        <div class="hint">3-30 karakter, huruf, angka, dan underscore.</div>
+        <div class="error-text"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="nama@email.com">
+        <div class="error-text"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+          <button type="button" class="toggle-visibility" data-target="password" aria-label="Tampilkan password">Show</button>
+        </div>
+        <div class="strength-meter"><i></i><i></i><i></i><i></i></div>
+        <div class="strength-label"></div>
+        <div class="error-text"></div>
+      </div>
+
+      <div class="field">
+        <label for="confirm-password">Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" placeholder="Ulangi password">
+          <button type="button" class="toggle-visibility" data-target="confirm-password" aria-label="Tampilkan password">Show</button>
+        </div>
+        <div class="error-text"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+
+      <div class="auth-divider-links">
+        <span></span>
+        <a href="login.html">Already have an account? Sign in</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

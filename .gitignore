@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Env
+backend/.env
+
+# Database
+data/*.db
+data/*.sqlite3
+
+# OS
+.DS_Store

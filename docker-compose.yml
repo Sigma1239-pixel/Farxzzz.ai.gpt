@@ -1,0 +1,50 @@
+version: "3.9"
+
+# FARXZZ AI — docker-compose
+#
+# Starts:
+#   - ollama   : local AI model runtime (NOT exposed to the public internet;
+#                only reachable by the backend service on the internal network)
+#   - backend  : FastAPI app talking to Ollama
+#
+# The frontend is plain static HTML/CSS/JS — serve it with any static file
+# server (see README.md) or open the files directly in a browser during
+# development.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: farxzz-ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    # No "ports:" mapping to the host on purpose — Ollama is only reachable
+    # from the backend container via the internal Docker network.
+    restart: unless-stopped
+    networks:
+      - farxzz-net
+
+  backend:
+    build:
+      context: ./backend
+    container_name: farxzz-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - DATABASE_URL=sqlite:////app/data/farxzz.db
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    networks:
+      - farxzz-net
+
+networks:
+  farxzz-net:
+    driver: bridge
+
+volumes:
+  ollama-data:
